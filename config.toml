@@ -1,0 +1,37 @@
+# 质因数分解服务配置文件
+
+[server]
+# 服务器监听地址
+host = "0.0.0.0"
+# 服务器监听端口
+port = 8080
+# 最大请求大小（MB）
+max_request_size_mb = 10
+
+[caching]
+# 缓存成本阈值（毫秒），只有分解时间超过此值的才会被缓存
+cost_threshold_ms = 100
+# 最大热点数据条目数
+max_hot_entries = 10000
+# 数据从冷缓存提升到热缓存的间隔（秒）
+promotion_interval_sec = 300
+
+[threads]
+# 总核心数（0=自动检测）
+total_cores = 0
+# 初始搜索线程比例
+initial_search_ratio = 0.3
+# 重平衡间隔（秒）
+rebalance_interval_sec = 5
+
+[mining]
+# 是否启用挖矿系统
+enabled = true
+# 初始任务数量
+initial_tasks = 100
+# 任务生成间隔（秒）
+task_generation_interval_sec = 10
+# 最大生成数字位数
+max_number_digits = 100
+# 单个任务超时时间（秒）
+task_timeout_sec = 300
